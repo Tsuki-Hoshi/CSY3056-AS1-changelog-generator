@@ -2,18 +2,24 @@ pipeline {
     agent any
 
     stages {
-        stage('Hello Jenkins') {
+        stage('Setup') {
             steps {
-                echo 'Hello from the CSY3056 AS1 Jenkins scaffold.'
-                echo 'This Jenkinsfile is only a starting point.'
-                echo 'You must adapt it to install dependencies, run pytest, and support your CI/CD evidence.'
+                bat 'python --version'
+                bat 'python -m venv .venv'
+                bat '.venv\\Scripts\\python -m pip install -r requirements.txt'
             }
         }
 
-        stage('Check Workspace') {
+        stage('Test') {
             steps {
-                bat 'dir'
+                bat '.venv\\Scripts\\python -m pytest --junitxml=results.xml'
             }
+        }
+    }
+
+    post {
+        always {
+            junit allowEmptyResults: true, testResults: 'results.xml'
         }
     }
 }
