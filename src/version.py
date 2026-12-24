@@ -4,9 +4,9 @@ import re
 from dataclasses import dataclass
 from enum import IntEnum
 
-# An optional "v" (as in Git tags like v1.2.3), then three whole numbers.
+# An optional "v" or "V" (as in Git tags like v1.2.3), then three whole numbers.
 # Leading zeros such as "01" are not allowed by Semantic Versioning.
-_VERSION_PATTERN = re.compile(r"^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
+_VERSION_PATTERN = re.compile(r"^[vV]?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 
 
 class InvalidVersion(ValueError):
