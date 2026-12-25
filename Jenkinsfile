@@ -12,7 +12,13 @@ pipeline {
 
         stage('Test') {
             steps {
-                bat '.venv\\Scripts\\python -m pytest --junitxml=results.xml'
+                bat '.venv\\Scripts\\python -m pytest --junitxml=results.xml --cov=src --cov-branch'
+            }
+        }
+
+        stage('Coverage Gate') {
+            steps {
+                bat '.venv\\Scripts\\python -m coverage report -m --fail-under=90'
             }
         }
     }
