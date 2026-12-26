@@ -169,3 +169,14 @@ def test_taken_version_fails(repo, capsys):
     commit(repo, "feat: c")
     code, output = run(repo, capsys)
     assert code != 0
+
+def test_taken_capital_v_version_fails(repo, capsys):
+        commit(repo, "feat: a")
+        git(repo, "tag", "v0.1.0")
+        git(repo, "checkout", "-b", "other")
+        commit(repo, "feat: b")
+        git(repo, "tag", "V0.2.0")
+        git(repo, "checkout", "main")
+        commit(repo, "feat: c")
+        code, output = run(repo, capsys)
+        assert code != 0
