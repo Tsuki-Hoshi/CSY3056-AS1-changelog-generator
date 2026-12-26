@@ -45,6 +45,13 @@ pipeline {
                 bat '.venv\\Scripts\\python scripts\\package_release.py'
             }
         }
+
+        stage('Build Image') {
+            steps {
+                bat 'docker build -t release-planner:%RELEASE_VERSION% .'
+                bat 'docker run --rm -v "%WORKSPACE%:/repo" release-planner:%RELEASE_VERSION%'
+            }
+        }
     }
 
     post {
