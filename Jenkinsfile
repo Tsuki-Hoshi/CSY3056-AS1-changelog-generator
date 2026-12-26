@@ -52,6 +52,12 @@ pipeline {
                 bat 'docker run --rm -v "%WORKSPACE%:/repo" release-planner:%RELEASE_VERSION%'
             }
         }
+
+        stage('Archive') {
+            steps {
+                archiveArtifacts artifacts: 'dist/*', fingerprint: true
+            }
+        }
     }
 
     post {
