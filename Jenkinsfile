@@ -27,6 +27,18 @@ pipeline {
                 bat '.venv\\Scripts\\python -m bandit -r src -ll'
             }
         }
+
+        stage('Plan Release') {
+            steps {
+                bat 'git fetch --tags'
+                script {
+                    // @ hides the command itself, so only the version is captured
+                    def version = bat(returnStdout: true, script: '@.venv\\Scripts\\python -m src').trim()
+                    env.RELEASE_VERSION = "${version}-build.${env.BUILD_NUMBER}"
+                }
+                echo "Release version: ${env.RELEASE_VERSION}"
+            }
+        }
     }
 
     post {
