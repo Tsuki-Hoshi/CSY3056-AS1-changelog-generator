@@ -44,3 +44,8 @@ def messages_since(repo: str | Path, tag: str | None) -> list[str]:
     # can be split apart safely.
     output = _git(repo, "log", "--format=%B%x00", revisions)
     return [message.strip() for message in output.split("\0") if message.strip()]
+
+
+def tag_exists(repo: str | Path, version: object) -> bool:
+    """True if any branch already has a tag for this version."""
+    return bool(_git(repo, "tag", "--list", f"v{version}", f"V{version}").strip())

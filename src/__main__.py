@@ -7,7 +7,7 @@ from datetime import date
 
 from .commit_parser import InvalidCommitMessage
 from .component import plan_release
-from .git_reader import GitError, latest_tag, messages_since
+from .git_reader import GitError, latest_tag, messages_since, tag_exists
 from .version import InvalidVersion
 
 
@@ -27,6 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         tag = latest_tag(args.repo)
         plan = plan_release(tag, messages_since(args.repo, tag), date.today(), strict=args.strict)
+        if plan.next_version is not None and tag_exists(args.repo, plan.next_version):
+            logging.error("version %s is already taken by another tag", plan.next_version)
+            return 1
+
     except (GitError, InvalidVersion, InvalidCommitMessage) as error:
         logging.error("%s", error)
         return 1
