@@ -38,7 +38,7 @@ pipeline {
                 script {
                     // @ hides the command itself, so only the version is captured
                     def version = bat(returnStdout: true, script: '@.venv\\Scripts\\python -m src').trim()
-                    env.RELEASE_VERSION = "${version}-build.${env.BUILD_NUMBER}"
+                    env.RELEASE_VERSION = "${version}-build.${env.BUILD_NUMBER}-${env.GIT_COMMIT.substring(0, 7)}"
                 }
                 echo "Release version: ${env.RELEASE_VERSION}"
             }
