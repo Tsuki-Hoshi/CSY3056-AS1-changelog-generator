@@ -21,6 +21,12 @@ pipeline {
                 bat '.venv\\Scripts\\python -m coverage report -m --fail-under=90'
             }
         }
+
+        stage('Security Scan') {
+            steps {
+                bat '.venv\\Scripts\\python -m bandit -r src -ll'
+            }
+        }
     }
 
     post {
