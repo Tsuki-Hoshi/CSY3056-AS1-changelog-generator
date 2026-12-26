@@ -24,7 +24,7 @@ pipeline {
 
         stage('Security Scan') {
             steps {
-                bat '.venv\\Scripts\\python -m bandit -r src -ll'
+                bat '.venv\\Scripts\\python -m bandit -r src scripts -ll'
             }
         }
 
@@ -37,6 +37,12 @@ pipeline {
                     env.RELEASE_VERSION = "${version}-build.${env.BUILD_NUMBER}"
                 }
                 echo "Release version: ${env.RELEASE_VERSION}"
+            }
+        }
+
+        stage('Package') {
+            steps {
+                bat '.venv\\Scripts\\python scripts\\package_release.py'
             }
         }
     }
