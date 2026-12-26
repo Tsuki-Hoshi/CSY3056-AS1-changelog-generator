@@ -156,3 +156,16 @@ def test_missing_git_raises(repo, monkeypatch):
     monkeypatch.setattr("subprocess.run", no_git)
     with pytest.raises(GitError):
         latest_tag(repo)
+
+# Section 6: Release guard
+
+def test_taken_version_fails(repo, capsys):
+    commit(repo, "feat: a")
+    git(repo, "tag", "v0.1.0")
+    git(repo, "checkout", "-b", "other")
+    commit(repo, "feat: b")
+    git(repo, "tag", "v0.2.0")
+    git(repo, "checkout", "main")
+    commit(repo, "feat: c")
+    code, output = run(repo, capsys)
+    assert code != 0
